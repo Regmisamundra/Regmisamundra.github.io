@@ -1,0 +1,658 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samundra Regmi | Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+      --fb: #1877f2;
+      --ig: #e1306c;
+      --wa: #25d366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Header & Scrollable Tab Bar */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-top {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .domain-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+    }
+
+    .tabs-wrapper {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0.25rem 1.25rem 0.75rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      width: max-content;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      color: #0b1120;
+      background: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1150px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+      flex: 1;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b1120;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Grids & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 170px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Social Cards */
+    .social-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .social-fb { background: var(--fb); }
+    .social-ig { background: var(--ig); }
+    .social-wa { background: var(--wa); color: #052e16; }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 650px;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.9rem; }
+      .section-title { font-size: 1.6rem; }
+      .domain-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-top">
+      <a href="#" class="logo" onclick="switchTab('home'); return false;">Samundra<span>.</span></a>
+      <span class="domain-tag">regmisamundra.com.np</span>
+    </div>
+    <div class="tabs-wrapper">
+      <nav class="tabs" id="navTabs">
+        <button class="tab-btn active" data-tab="home">Home</button>
+        <button class="tab-btn" data-tab="about">About</button>
+        <button class="tab-btn" data-tab="projects">Portfolio / Projects</button>
+        <button class="tab-btn" data-tab="social">Social Pages</button>
+        <button class="tab-btn" data-tab="services">Services</button>
+        <button class="tab-btn" data-tab="photography">Photography</button>
+        <button class="tab-btn" data-tab="videography">Videography</button>
+        <button class="tab-btn" data-tab="memories">Past Memories</button>
+        <button class="tab-btn" data-tab="past-services">Past Services</button>
+        <button class="tab-btn" data-tab="family">My Family</button>
+        <button class="tab-btn" data-tab="contact">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME -->
+    <section id="home" class="tab-content active">
+      <div class="hero">
+        <span class="badge">Welcome to my official website</span>
+        <h1>Hi, I'm Samundra Regmi</h1>
+        <p>
+          Explore my personal journey, creative work, photography, videography, services, cherished memories, and family all in one place.
+        </p>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="switchTab('projects')">View Portfolio</button>
+          <button class="btn-outline" onclick="switchTab('contact')">Contact Me</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Portfolio & Work</h3>
+          <p>Browse my latest projects, creative designs, and services.</p>
+        </div>
+        <div class="card">
+          <h3>Visual Stories</h3>
+          <p>Check out the Photography and Videography tabs for curated galleries.</p>
+        </div>
+        <div class="card">
+          <h3>Memories & Family</h3>
+          <p>A dedicated space preserving past memories and moments with my loved ones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="tab-content">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">A short story about who I am, my background, and my passions.</p>
+      <div class="card">
+        <p style="margin-bottom: 1rem;">
+          Namaste! I'm <strong>Samundra Regmi</strong>. I created this personal website to share my work, creative interests, services, and meaningful memories with friends, family, and visitors.
+        </p>
+        <p>
+          You can edit this text anytime in your <code>index.html</code> file on GitHub to add your detailed biography, skills, and future goals.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO / PROJECTS -->
+    <section id="projects" class="tab-content">
+      <h2 class="section-title">Portfolio / Projects</h2>
+      <p class="section-sub">Featured projects and creative work I have built or contributed to.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Web</span>
+          <h3>Personal Website</h3>
+          <p>A modern, responsive multi-tab personal portfolio hosted on GitHub Pages with custom domain regmisamundra.com.np.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Creative</span>
+          <h3>Project Two</h3>
+          <p>Replace this card with details, screenshots, or links to your favorite project.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Featured</span>
+          <h3>Project Three</h3>
+          <p>Showcase another achievement, design, or venture here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOCIAL PAGES -->
+    <section id="social" class="tab-content">
+      <h2 class="section-title">Social Pages</h2>
+      <p class="section-sub">Connect with me directly on Facebook, Instagram, and WhatsApp.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Facebook</h3>
+          <p>Follow my updates, posts, and milestones on Facebook.</p>
+          <a href="https://facebook.com/YOUR_USERNAME" target="_blank" class="social-btn social-fb">Visit Facebook</a>
+        </div>
+        <div class="card">
+          <h3>Instagram</h3>
+          <p>Explore photos, reels, and daily highlights on Instagram.</p>
+          <a href="https://instagram.com/YOUR_USERNAME" target="_blank" class="social-btn social-ig">Visit Instagram</a>
+        </div>
+        <div class="card">
+          <h3>WhatsApp</h3>
+          <p>Send a direct message for quick communication or inquiries.</p>
+          <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" class="social-btn social-wa">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES -->
+    <section id="services" class="tab-content">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Services and solutions I currently offer.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Photography & Editing</h3>
+          <p>Capturing high-quality moments, portraits, and creative visual storytelling.</p>
+        </div>
+        <div class="card">
+          <h3>Videography</h3>
+          <p>Recording and editing engaging videos for personal events and digital content.</p>
+        </div>
+        <div class="card">
+          <h3>Digital & Creative Work</h3>
+          <p>Customize this card with any other consulting, technical, or freelance services you provide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PHOTOGRAPHY -->
+    <section id="photography" class="tab-content">
+      <h2 class="section-title">Photography</h2>
+      <p class="section-sub">A collection of my favorite photographs and visual captures.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="media-placeholder">Photo 1 (Add &lt;img src="..."&gt;)</div>
+          <h3>Landscape / Nature</h3>
+          <p>Add a short caption, date, and location for this photo.</p>
+        </div>
+        <div class="card">
+          <div class="media-placeholder">Photo 2 (Add &lt;img src="..."&gt;)</div>
+          <h3>Street & Travel</h3>
+          <p>Add a short caption, date, and location for this photo.</p>
+        </div>
+        <div class="card">
+          <div class="media-placeholder">Photo 3 (Add &lt;img src="..."&gt;)</div>
+          <h3>Portraits & Moments</h3>
+          <p>Add a short caption, date, and location for this photo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VIDEOGRAPHY -->
+    <section id="videography" class="tab-content">
+      <h2 class="section-title">Videography</h2>
+      <p class="section-sub">Selected video clips, edits, and visual stories.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="media-placeholder">Video 1 (Embed YouTube or &lt;video&gt;)</div>
+          <h3>Featured Reel</h3>
+          <p>Describe your video project or link it directly to YouTube/Instagram.</p>
+        </div>
+        <div class="card">
+          <div class="media-placeholder">Video 2 (Embed YouTube or &lt;video&gt;)</div>
+          <h3>Travel & Vlog</h3>
+          <p>Share memorable video highlights from your trips and experiences.</p>
+        </div>
+        <div class="card">
+          <div class="media-placeholder">Video 3 (Embed YouTube or &lt;video&gt;)</div>
+          <h3>Creative Edit</h3>
+          <p>Showcase short-form edits, event recaps, or tutorials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PAST MEMORIES -->
+    <section id="memories" class="tab-content">
+      <h2 class="section-title">Past Memories</h2>
+      <p class="section-sub">Special moments, milestones, and stories worth remembering.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Milestone</span>
+          <h3>Memory Title One</h3>
+          <p>Write a brief story about a special day, achievement, or trip you want to preserve here.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Travel</span>
+          <h3>Memory Title Two</h3>
+          <p>Add dates, locations, and photos of unforgettable past moments.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Throwback</span>
+          <h3>Memory Title Three</h3>
+          <p>Keep adding new cards over time to build your personal digital archive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PAST SERVICES -->
+    <section id="past-services" class="tab-content">
+      <h2 class="section-title">Past Services</h2>
+      <p class="section-sub">A record of previous roles, work, and services I have provided.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Completed</span>
+          <h3>Previous Service / Role 1</h3>
+          <p>Add the organization name, timeframe, and a summary of what you accomplished.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Completed</span>
+          <h3>Previous Service / Role 2</h3>
+          <p>List key responsibilities, client work, or community contributions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MY FAMILY -->
+    <section id="family" class="tab-content">
+      <h2 class="section-title">My Family</h2>
+      <p class="section-sub">The people who mean the most to me.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="media-placeholder">Family Photo</div>
+          <h3>Our Home & Loved Ones</h3>
+          <p>Share a warm message, photos, and memories celebrating your family here.</p>
+        </div>
+        <div class="card">
+          <h3>Special Family Moments</h3>
+          <p>Highlight festivals, celebrations, and milestones you have shared together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT -->
+    <section id="contact" class="tab-content">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Have a question or want to get in touch? Send a message below.</p>
+      <div class="contact-form">
+        <form onsubmit="handleContact(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="formStatus" style="margin-top: 1rem; color: var(--accent); font-size: 0.9rem;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Samundra Regmi (regmisamundra.com.np). All rights reserved.
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    function switchTab(tabId) {
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      contents.forEach(section => {
+        section.classList.toggle('active', section.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    function handleContact(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').textContent = 'Thank you! Your message has been noted. (Connect Formspree to receive emails directly.)';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
