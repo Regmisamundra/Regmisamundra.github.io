@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,56 +61,47 @@
       font-weight: 700;
       color: var(--text);
       text-decoration: none;
-      letter-spacing: -0.5px;
     }
 
     .logo span {
       color: var(--accent);
     }
 
-    .domain-tag {
-      font-size: 0.8rem;
+    .domain {
+      font-size: 0.85rem;
       color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.25rem 0.7rem;
-      border-radius: 9999px;
     }
 
-    .tabs-wrapper {
+    .tabs {
       max-width: 1150px;
       margin: 0 auto;
-      padding: 0.25rem 1.25rem 0.75rem;
+      padding: 0 1rem 0.65rem;
+      display: flex;
+      gap: 0.5rem;
       overflow-x: auto;
       scrollbar-width: none;
     }
 
-    .tabs-wrapper::-webkit-scrollbar {
+    .tabs::-webkit-scrollbar {
       display: none;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 0.45rem;
-      width: max-content;
     }
 
     .tab-btn {
       background: transparent;
-      border: 1px solid transparent;
       color: var(--muted);
-      padding: 0.45rem 0.95rem;
-      border-radius: 9999px;
-      cursor: pointer;
+      border: 1px solid transparent;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 500;
+      cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .tab-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface);
     }
 
     .tab-btn.active {
@@ -120,97 +110,99 @@
       font-weight: 600;
     }
 
-    /* Main Content Container */
+    /* Main Content */
     main {
+      flex: 1;
       max-width: 1150px;
       width: 100%;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem;
-      flex: 1;
+      padding: 2rem 1.25rem 3.5rem;
     }
 
-    .tab-content {
+    .section {
       display: none;
-      animation: fadeIn 0.3s ease;
+      animation: fadeIn 0.25s ease;
     }
 
-    .tab-content.active {
+    .section.active {
       display: block;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Typography */
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.5px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      font-size: 1rem;
-    }
-
-    /* Hero Section */
+    /* Hero Section with Side Photo */
     .hero {
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 2rem;
+      padding: 2rem 0 2.5rem;
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      text-align: left;
+    }
+
+    .hero-text {
+      flex: 1;
     }
 
     .badge {
       display: inline-block;
-      padding: 0.3rem 0.9rem;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
-      border-radius: 9999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
     }
 
     .hero h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
-      margin-bottom: 0.9rem;
-      letter-spacing: -1px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 650px;
-      margin: 0 auto 1.75rem;
+      font-size: 1rem;
+      margin: 0 0 1.75rem 0;
+    }
+
+    .hero-img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .btn-group {
       display: flex;
-      gap: 0.75rem;
-      justify-content: center;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
+    .btn-primary, .btn-outline {
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border: none;
+    }
+
     .btn-primary {
-      display: inline-block;
       background: var(--accent);
       color: #0b1120;
-      padding: 0.7rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: background 0.2s;
     }
 
     .btn-primary:hover {
@@ -218,29 +210,32 @@
     }
 
     .btn-outline {
-      display: inline-block;
       background: transparent;
       color: var(--text);
-      padding: 0.7rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
       border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, background 0.2s;
     }
 
     .btn-outline:hover {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
     }
 
-    /* Grids & Cards */
-    .grid {
+    /* Cards & Grids */
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.25rem;
+      margin-top: 1.5rem;
     }
 
     .card {
@@ -248,115 +243,61 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.5rem;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
     }
 
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       margin-bottom: 0.5rem;
       color: var(--text);
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
-    .media-placeholder {
+    .photo-box {
       width: 100%;
-      height: 170px;
-      border-radius: 8px;
-      background: #0f172a;
+      height: 200px;
+      background: var(--surface);
       border: 1px dashed var(--border);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       margin-bottom: 1rem;
+      overflow: hidden;
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.75rem;
-      font-weight: 600;
-    }
-
-    /* Social Cards */
-    .social-btn {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.55rem 1.2rem;
-      border-radius: 8px;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .social-fb { background: var(--fb); }
-    .social-ig { background: var(--ig); }
-    .social-wa { background: var(--wa); color: #052e16; }
-
-    /* Contact Form */
-    .contact-form {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      max-width: 650px;
-    }
-
-    .form-group {
-      margin-bottom: 1.15rem;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .form-group input,
-    .form-group textarea {
+    .photo-box img {
       width: 100%;
-      padding: 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--accent);
+      height: 100%;
+      object-fit: cover;
     }
 
     footer {
-      text-align: center;
-      padding: 1.5rem;
       border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
       color: var(--muted);
-      font-size: 0.875rem;
+      font-size: 0.85rem;
+      background: var(--surface);
     }
 
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 1.9rem; }
-      .section-title { font-size: 1.6rem; }
-      .domain-tag { display: none; }
+    @media (max-width: 768px) {
+      .hero-flex {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .hero-img {
+        width: 180px;
+        height: 180px;
+      }
     }
   </style>
 </head>
@@ -364,43 +305,45 @@
 
   <header>
     <div class="nav-top">
-      <a href="#" class="logo" onclick="switchTab('home'); return false;">Samundra<span>.</span></a>
-      <span class="domain-tag">regmisamundra.com.np</span>
+      <a href="#" class="logo" onclick="switchTab('home'); return false;">Samundra <span>.</span></a>
+      <span class="domain">regmisamundra.com.np</span>
     </div>
-    <div class="tabs-wrapper">
-      <nav class="tabs" id="navTabs">
-        <button class="tab-btn active" data-tab="home">Home</button>
-        <button class="tab-btn" data-tab="about">About</button>
-        <button class="tab-btn" data-tab="projects">Portfolio / Projects</button>
-        <button class="tab-btn" data-tab="social">Social Pages</button>
-        <button class="tab-btn" data-tab="services">Services</button>
-        <button class="tab-btn" data-tab="photography">Photography</button>
-        <button class="tab-btn" data-tab="videography">Videography</button>
-        <button class="tab-btn" data-tab="memories">Past Memories</button>
-        <button class="tab-btn" data-tab="past-services">Past Services</button>
-        <button class="tab-btn" data-tab="family">My Family</button>
-        <button class="tab-btn" data-tab="contact">Contact</button>
-      </nav>
-    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+      <button class="tab-btn" onclick="switchTab('about')">About</button>
+      <button class="tab-btn" onclick="switchTab('projects')">Portfolio / Projects</button>
+      <button class="tab-btn" onclick="switchTab('social')">Social Pages</button>
+      <button class="tab-btn" onclick="switchTab('services')">Services</button>
+      <button class="tab-btn" onclick="switchTab('photography')">Photography</button>
+      <button class="tab-btn" onclick="switchTab('videography')">Videography</button>
+      <button class="tab-btn" onclick="switchTab('memories')">Past Memories</button>
+      <button class="tab-btn" onclick="switchTab('past-services')">Past Services</button>
+      <button class="tab-btn" onclick="switchTab('family')">My Family</button>
+      <button class="tab-btn" onclick="switchTab('contact')">Contact</button>
+    </nav>
   </header>
 
   <main>
     <!-- 1. HOME -->
-    <section id="home" class="tab-content active">
+    <section id="home" class="section active">
       <div class="hero">
-        <span class="badge">Welcome to my official website</span>
-        <h1>Hi, I'm Samundra Regmi</h1>
-        <p>
-          Explore my personal journey, creative work, photography, videography, services, cherished memories, and family all in one place.
-          am a Nepali currently living and working in South Korea, with my heart and home rooted in Pokhara. Outside of my daily work, I am deeply passionate about personal finance, equity investing in the Nepal Stock Exchange (NEPSE), and digital content creation. I love building smart spreadsheets to organize life and finances, exploring AI tools for creative projects, and sharing practical knowledge that helps people transform their daily routines and financial habits
-        </p>
-        <div class="btn-group">
-          <button class="btn-primary" onclick="switchTab('projects')">View Portfolio</button>
-          <button class="btn-outline" onclick="switchTab('contact')">Contact Me</button>
+        <div class="hero-flex">
+          <div class="hero-text">
+            <span class="badge">Welcome to my official website</span>
+            <h1>Hi, I'm Samundra Regmi</h1>
+            <p>
+              Explore my personal journey, creative work, photography, videography, services, cherished memories, and family all in one place. I am a Nepali currently living and working in South Korea, with my heart and home rooted in Pokhara. Outside of my daily work, I am deeply passionate about personal finance, equity investing in the Nepal Stock Exchange (NEPSE), and digital content creation. I love building smart spreadsheets to organize life and finances, exploring AI tools for creative projects, and sharing practical knowledge that helps people transform their daily routines and financial habits.
+            </p>
+            <div class="btn-group">
+              <button class="btn-primary" onclick="switchTab('projects')">View Portfolio</button>
+              <button class="btn-outline" onclick="switchTab('contact')">Contact Me</button>
+            </div>
+          </div>
+          <img src="IM1A1438%20복사.jpg" alt="Samundra Regmi" class="hero-img" />
         </div>
       </div>
 
-      <div class="grid">
+      <div class="grid-3">
         <div class="card">
           <h3>Portfolio & Work</h3>
           <p>Browse my latest projects, creative designs, and services.</p>
@@ -417,243 +360,161 @@
     </section>
 
     <!-- 2. ABOUT -->
-    <section id="about" class="tab-content">
+    <section id="about" class="section">
       <h2 class="section-title">About Me</h2>
-      <p class="section-sub">A short story about who I am, my background, and my passions.</p>
+      <p class="section-sub">A short introduction about my life, interests, and goals.</p>
       <div class="card">
-        <p style="margin-bottom: 1rem;">
-          Namaste! I'm <strong>Samundra Regmi</strong>. I created this personal website to share my work, creative interests, services, and meaningful memories with friends, family, and visitors.
-        </p>
         <p>
-          You can edit this text anytime in your <code>index.html</code> file on GitHub to add your detailed biography, skills, and future goals.
+          I am Samundra Regmi, originally from Pokhara, Nepal, currently residing and working in South Korea. I enjoy combining practical finance (NEPSE investing, budgeting, smart spreadsheets) with creative digital content and AI tools.
         </p>
       </div>
     </section>
 
-    <!-- 3. PORTFOLIO / PROJECTS -->
-    <section id="projects" class="tab-content">
+    <!-- 3. PROJECTS -->
+    <section id="projects" class="section">
       <h2 class="section-title">Portfolio / Projects</h2>
-      <p class="section-sub">Featured projects and creative work I have built or contributed to.</p>
-      <div class="grid">
+      <p class="section-sub">My recent work, spreadsheets, and creative projects.</p>
+      <div class="grid-3">
         <div class="card">
-          <span class="tag">Web</span>
-          <h3>Personal Website</h3>
-          <p>A modern, responsive multi-tab personal portfolio hosted on GitHub Pages with custom domain regmisamundra.com.np.</p>
+          <h3>Project 1</h3>
+          <p>Add details about your project here.</p>
         </div>
         <div class="card">
-          <span class="tag">Creative</span>
-          <h3>Project Two</h3>
-          <p>Replace this card with details, screenshots, or links to your favorite project.</p>
+          <h3>Project 2</h3>
+          <p>Add details about your project here.</p>
         </div>
         <div class="card">
-          <span class="tag">Featured</span>
-          <h3>Project Three</h3>
-          <p>Showcase another achievement, design, or venture here.</p>
+          <h3>Project 3</h3>
+          <p>Add details about your project here.</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. SOCIAL PAGES -->
-    <section id="social" class="tab-content">
+    <!-- 4. SOCIAL -->
+    <section id="social" class="section">
       <h2 class="section-title">Social Pages</h2>
-      <p class="section-sub">Connect with me directly on Facebook, Instagram, and WhatsApp.</p>
-      <div class="grid">
+      <p class="section-sub">Connect with me across platforms.</p>
+      <div class="grid-3">
         <div class="card">
           <h3>Facebook</h3>
-          <p>Follow my updates, posts, and milestones on Facebook.</p>
-          <a href="https://facebook.com/regmisamundra/" target="_blank" class="social-btn social-fb">Visit Facebook</a>
+          <p>Add your Facebook page or profile link here.</p>
         </div>
         <div class="card">
           <h3>Instagram</h3>
-          <p>Explore photos, reels, and daily highlights on Instagram.</p>
-          <a href="https://instagram.com/samundraregmi" target="_blank" class="social-btn social-ig">Visit Instagram</a>
+          <p>Add your Instagram handle here.</p>
         </div>
         <div class="card">
-          <h3>WhatsApp</h3>
-          <p>Send a direct message for quick communication or inquiries.</p>
-          <a href="https://wa.me/9779846038675" target="_blank" class="social-btn social-wa" style="margin-right: 0.5rem;">WhatsApp (Nepal)</a>
-<a href="https://wa.me/821074158610" target="_blank" class="social-btn social-wa">WhatsApp (Korea)</a>
+          <h3>YouTube</h3>
+          <p>Add your YouTube channel link here.</p>
         </div>
       </div>
     </section>
 
     <!-- 5. SERVICES -->
-    <section id="services" class="tab-content">
+    <section id="services" class="section">
       <h2 class="section-title">Services</h2>
-      <p class="section-sub">Services and solutions I currently offer.</p>
-      <div class="grid">
+      <p class="section-sub">Services and solutions I offer.</p>
+      <div class="grid-3">
         <div class="card">
-          <h3>Photography & Editing</h3>
-          <p>Capturing high-quality moments, portraits, and creative visual storytelling.</p>
+          <h3>Digital Content Creation</h3>
+          <p>Social media graphics, AI visuals, and logo design concepts.</p>
         </div>
         <div class="card">
-          <h3>Videography</h3>
-          <p>Recording and editing engaging videos for personal events and digital content.</p>
-        </div>
-        <div class="card">
-          <h3>Digital & Creative Work</h3>
-          <p>Customize this card with any other consulting, technical, or freelance services you provide.</p>
+          <h3>Spreadsheet Automation</h3>
+          <p>Custom templates for budgets, loan EMI schedules, and stock logs.</p>
         </div>
       </div>
     </section>
 
     <!-- 6. PHOTOGRAPHY -->
-    <section id="photography" class="tab-content">
+    <section id="photography" class="section">
       <h2 class="section-title">Photography</h2>
-      <p class="section-sub">A collection of my favorite photographs and visual captures.</p>
-      <div class="grid">
+      <p class="section-sub">A collection of captured moments and landscapes.</p>
+      <div class="grid-3">
         <div class="card">
-          <div class="media-placeholder">Photo 1 (Add &lt;img src="..."&gt;)</div>
-          <h3>Landscape / Nature</h3>
+          <div class="photo-box">
+            <img src="IM1A1438%20복사.jpg" alt="Featured Photo" />
+          </div>
+          <h3>Featured Portrait</h3>
           <p>Add a short caption, date, and location for this photo.</p>
         </div>
         <div class="card">
-          <div class="media-placeholder">Photo 2 (Add &lt;img src="..."&gt;)</div>
+          <div class="photo-box">Photo 2 (Add image)</div>
           <h3>Street & Travel</h3>
           <p>Add a short caption, date, and location for this photo.</p>
         </div>
         <div class="card">
-          <div class="media-placeholder">Photo 3 (Add &lt;img src="..."&gt;)</div>
-          <h3>Portraits & Moments</h3>
+          <div class="photo-box">Photo 3 (Add image)</div>
+          <h3>Landscape / Nature</h3>
           <p>Add a short caption, date, and location for this photo.</p>
         </div>
       </div>
     </section>
 
     <!-- 7. VIDEOGRAPHY -->
-    <section id="videography" class="tab-content">
+    <section id="videography" class="section">
       <h2 class="section-title">Videography</h2>
-      <p class="section-sub">Selected video clips, edits, and visual stories.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="media-placeholder">Video 1 (Embed YouTube or &lt;video&gt;)</div>
-          <h3>Featured Reel</h3>
-          <p>Describe your video project or link it directly to YouTube/Instagram.</p>
-        </div>
-        <div class="card">
-          <div class="media-placeholder">Video 2 (Embed YouTube or &lt;video&gt;)</div>
-          <h3>Travel & Vlog</h3>
-          <p>Share memorable video highlights from your trips and experiences.</p>
-        </div>
-        <div class="card">
-          <div class="media-placeholder">Video 3 (Embed YouTube or &lt;video&gt;)</div>
-          <h3>Creative Edit</h3>
-          <p>Showcase short-form edits, event recaps, or tutorials.</p>
-        </div>
+      <p class="section-sub">Video projects and visual stories.</p>
+      <div class="card">
+        <p>Add your YouTube or video links here.</p>
       </div>
     </section>
 
     <!-- 8. PAST MEMORIES -->
-    <section id="memories" class="tab-content">
+    <section id="memories" class="section">
       <h2 class="section-title">Past Memories</h2>
-      <p class="section-sub">Special moments, milestones, and stories worth remembering.</p>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Milestone</span>
-          <h3>Memory Title One</h3>
-          <p>Write a brief story about a special day, achievement, or trip you want to preserve here.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Travel</span>
-          <h3>Memory Title Two</h3>
-          <p>Add dates, locations, and photos of unforgettable past moments.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Throwback</span>
-          <h3>Memory Title Three</h3>
-          <p>Keep adding new cards over time to build your personal digital archive.</p>
-        </div>
+      <p class="section-sub">Special moments from the past.</p>
+      <div class="card">
+        <p>Add photos and stories from memorable events here.</p>
       </div>
     </section>
 
     <!-- 9. PAST SERVICES -->
-    <section id="past-services" class="tab-content">
+    <section id="past-services" class="section">
       <h2 class="section-title">Past Services</h2>
-      <p class="section-sub">A record of previous roles, work, and services I have provided.</p>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Completed</span>
-          <h3>Previous Service / Role 1</h3>
-          <p>Add the organization name, timeframe, and a summary of what you accomplished.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Completed</span>
-          <h3>Previous Service / Role 2</h3>
-          <p>List key responsibilities, client work, or community contributions.</p>
-        </div>
+      <p class="section-sub">Work and services completed previously.</p>
+      <div class="card">
+        <p>List your previous work and experiences here.</p>
       </div>
     </section>
 
-    <!-- 10. MY FAMILY -->
-    <section id="family" class="tab-content">
+    <!-- 10. FAMILY -->
+    <section id="family" class="section">
       <h2 class="section-title">My Family</h2>
-      <p class="section-sub">The people who mean the most to me.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="media-placeholder">Family Photo</div>
-          <h3>Our Home & Loved Ones</h3>
-          <p>Share a warm message, photos, and memories celebrating your family here.</p>
-        </div>
-        <div class="card">
-          <h3>Special Family Moments</h3>
-          <p>Highlight festivals, celebrations, and milestones you have shared together.</p>
-        </div>
+      <p class="section-sub">The people who matter the most.</p>
+      <div class="card">
+        <p>Add family photos and stories here.</p>
       </div>
     </section>
 
     <!-- 11. CONTACT -->
-    <section id="contact" class="tab-content">
+    <section id="contact" class="section">
       <h2 class="section-title">Contact</h2>
-      <p class="section-sub">Have a question or want to get in touch? Send a message below.</p>
-      <div class="contact-form">
-        <form onsubmit="handleContact(event)">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="you@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary">Send Message</button>
-          <p id="formStatus" style="margin-top: 1rem; color: var(--accent); font-size: 0.9rem;"></p>
-        </form>
+      <p class="section-sub">Feel free to reach out for collaborations or inquiries.</p>
+      <div class="card">
+        <p><strong>Website:</strong> regmisamundra.com.np</p>
+        <p><strong>Location:</strong> South Korea / Pokhara, Nepal</p>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Samundra Regmi (regmisamundra.com.np). All rights reserved.
+    © 2026 Samundra Regmi (regmisamundra.com.np). All rights reserved.
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.tab-btn');
-    const contents = document.querySelectorAll('.tab-content');
-
     function switchTab(tabId) {
-      buttons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-      contents.forEach(section => {
-        section.classList.toggle('active', section.id === tabId);
-      });
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+
+      const btns = Array.from(document.querySelectorAll('.tab-btn'));
+      const matched = btns.find(btn => btn.getAttribute('onclick')?.includes(`'${tabId}'`));
+      if (matched) matched.classList.add('active');
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchTab(btn.dataset.tab);
-      });
-    });
-
-    function handleContact(e) {
-      e.preventDefault();
-      document.getElementById('formStatus').textContent = 'Thank you! Your message has been noted. (Connect Formspree to receive emails directly.)';
-      e.target.reset();
     }
   </script>
 </body>
